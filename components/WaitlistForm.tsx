@@ -25,6 +25,9 @@ const emptyForm: WaitlistFormValues = {
   whatsappPhone: "",
 };
 
+const DRIVER_WHATSAPP_GROUP_URL =
+  "https://chat.whatsapp.com/LWHVuKPMHl29nLBOu7By7I";
+
 export function WaitlistForm({ category }: WaitlistFormProps) {
   const [form, setForm] = useState<WaitlistFormValues>(emptyForm);
   const [showCitySuggestions, setShowCitySuggestions] = useState(false);
@@ -49,6 +52,8 @@ export function WaitlistForm({ category }: WaitlistFormProps) {
   const isSubmitDisabled = isLoading || !isFormComplete;
   const isModalOpen = status.type !== "idle";
   const modalStatus = status.type === "idle" ? "loading" : status.type;
+  const shouldInviteDriverToWhatsApp =
+    category === "Driver" && status.type === "success";
   const formId = category.toLowerCase();
   const modalTitleId = `${formId}-waitlist-status-title`;
   const modalDescriptionId = `${formId}-waitlist-status-description`;
@@ -279,15 +284,29 @@ export function WaitlistForm({ category }: WaitlistFormProps) {
 
       {isModalOpen ? (
         <StatusModal
+          actionHref={
+            shouldInviteDriverToWhatsApp
+              ? DRIVER_WHATSAPP_GROUP_URL
+              : undefined
+          }
+          actionLabel={
+            shouldInviteDriverToWhatsApp ? "Join WhatsApp Group" : undefined
+          }
           descriptionId={modalDescriptionId}
-          message={status.message}
+          message={
+            shouldInviteDriverToWhatsApp
+              ? "You are on the driver waitlist. Join our Drivers WhatsApp group for launch news, onboarding updates, and community announcements."
+              : status.message
+          }
           onClose={closeModal}
           status={modalStatus}
           title={
             status.type === "loading"
               ? "Joining the waitlist..."
               : status.type === "success"
-                ? "Joined waitlist successfully"
+                ? shouldInviteDriverToWhatsApp
+                  ? "Join the Drivers WhatsApp Group"
+                  : "Joined waitlist successfully"
                 : "Submission failed"
           }
           titleId={modalTitleId}

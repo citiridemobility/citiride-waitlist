@@ -5,6 +5,7 @@ import { AlertCircle, CheckCircle2, Loader2, X } from "lucide-react";
 export type StatusModalType = "error" | "loading" | "success";
 
 type StatusModalProps = {
+  actionHref?: string;
   actionLabel?: string;
   descriptionId: string;
   message: string;
@@ -15,6 +16,7 @@ type StatusModalProps = {
 };
 
 export function StatusModal({
+  actionHref,
   actionLabel,
   descriptionId,
   message,
@@ -59,7 +61,16 @@ export function StatusModal({
         <h3 id={titleId}>{title}</h3>
         <p id={descriptionId}>{message}</p>
 
-        {canClose ? (
+        {canClose && actionHref ? (
+          <a
+            className="waitlist-status-modal__action"
+            href={actionHref}
+            rel="noreferrer"
+            target="_blank"
+          >
+            {actionLabel ?? "Continue"}
+          </a>
+        ) : canClose ? (
           <button
             className="waitlist-status-modal__action"
             onClick={onClose}

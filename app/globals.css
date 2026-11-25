@@ -4747,6 +4747,7 @@ img {
   min-height: 42px;
   min-width: 132px;
   padding: 0 24px;
+  text-decoration: none;
   transition:
     box-shadow 180ms ease,
     transform 180ms ease;
