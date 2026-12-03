@@ -4983,6 +4983,15 @@ img {
   justify-items: center;
   min-height: 100vh;
   padding: 38px 20px;
+  font-family: "Sora", Arial, sans-serif;
+}
+
+.waitlist-login-page button,
+.waitlist-login-page input,
+.referral-dashboard button,
+.referral-dashboard input,
+.referral-dashboard code {
+  font-family: "Sora", Arial, sans-serif;
 }
 
 .waitlist-login-page > .brand {
@@ -5104,6 +5113,7 @@ img {
     #0b0b0b;
   min-height: 100vh;
   padding: 0 clamp(20px, 5vw, 72px) 72px;
+  font-family: "Sora", Arial, sans-serif;
 }
 
 .referral-dashboard__header {
@@ -5262,7 +5272,7 @@ img {
   border: 0;
   color: #ffffff;
   flex: 1 1 auto;
-  font-family: "Inter", Arial, sans-serif;
+  font-family: "Sora", Arial, sans-serif;
   font-size: 0.82rem;
   font-weight: 800;
   min-width: 0;
