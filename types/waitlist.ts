@@ -10,8 +10,16 @@ export type WaitlistEntryPayload = {
   state: string;
   email: string;
   whatsappPhone: string;
+  referralCode?: string;
 };
 
 export type WaitlistApiResponse = {
+  entry?: {
+    category: WaitlistCategory;
+    createdAt: string;
+    id: string;
+    referralCode: string;
+  };
   message: string;
+  referralCode?: string;
 };

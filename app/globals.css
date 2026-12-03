@@ -4885,3 +4885,541 @@ img {
     max-height: 192px;
   }
 }
+
+/* Referral success card, waitlist login, and member dashboard. */
+.header-login {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  min-height: 39px;
+  padding: 10px 15px;
+  white-space: nowrap;
+}
+
+.header-login:hover {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+.mobile-login {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  display: block;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+}
+
+.waitlist-referral-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(245, 231, 0, 0.24);
+  border-radius: 10px;
+  display: grid;
+  gap: 7px;
+  margin-top: 3px;
+  padding: 13px;
+  text-align: left;
+  width: 100%;
+}
+
+.waitlist-referral-card > span {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.waitlist-referral-card__value {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.waitlist-referral-card code,
+.waitlist-referral-card input {
+  background: #070707;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: var(--yellow);
+  flex: 1 1 auto;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 800;
+  min-width: 0;
+  overflow: hidden;
+  padding: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.waitlist-referral-card input {
+  outline: none;
+}
+
+.waitlist-referral-card button {
+  align-items: center;
+  background: var(--yellow);
+  border: 0;
+  border-radius: 6px;
+  color: #111111;
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  font-weight: 900;
+  gap: 5px;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 10px;
+}
+
+.waitlist-login-page {
+  align-items: center;
+  background:
+    radial-gradient(circle at 76% 12%, rgba(245, 231, 0, 0.14), transparent 26rem),
+    #0b0b0b;
+  display: grid;
+  justify-items: center;
+  min-height: 100vh;
+  padding: 38px 20px;
+}
+
+.waitlist-login-page > .brand {
+  left: clamp(20px, 5vw, 72px);
+  position: absolute;
+  top: 28px;
+}
+
+.waitlist-login-card {
+  background: rgba(19, 19, 19, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.4);
+  max-width: 460px;
+  padding: clamp(28px, 5vw, 46px);
+  width: min(100%, 460px);
+}
+
+.waitlist-login-card__eyebrow,
+.referral-dashboard__eyebrow {
+  color: var(--yellow);
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.waitlist-login-card h1,
+.referral-dashboard h1,
+.referral-dashboard h2 {
+  letter-spacing: -0.045em;
+}
+
+.waitlist-login-card h1 {
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  line-height: 1;
+  margin: 14px 0;
+}
+
+.waitlist-login-card > p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.waitlist-login-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.waitlist-login-form label {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.waitlist-login-form input {
+  background: #090909;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  color: #ffffff;
+  min-height: 48px;
+  outline: none;
+  padding: 0 14px;
+}
+
+.waitlist-login-form input:focus {
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 3px rgba(245, 231, 0, 0.13);
+}
+
+.waitlist-login-form button {
+  align-items: center;
+  background: var(--yellow);
+  border: 0;
+  border-radius: 8px;
+  color: #0c0c0c;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 0.92rem;
+  font-weight: 900;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 8px;
+  min-height: 48px;
+}
+
+.waitlist-login-form button:disabled {
+  background: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.44);
+  cursor: not-allowed;
+}
+
+.waitlist-login-form__error {
+  color: #ffb2a8;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.waitlist-login-card__footer {
+  color: rgba(255, 255, 255, 0.62) !important;
+  font-size: 0.82rem !important;
+  margin-top: 22px !important;
+  text-align: center;
+}
+
+.waitlist-login-card__footer a {
+  color: var(--yellow);
+  font-weight: 800;
+}
+
+.referral-dashboard {
+  background:
+    radial-gradient(circle at 88% 0, rgba(245, 231, 0, 0.13), transparent 30rem),
+    #0b0b0b;
+  min-height: 100vh;
+  padding: 0 clamp(20px, 5vw, 72px) 72px;
+}
+
+.referral-dashboard__header {
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 1120px;
+  min-height: 76px;
+}
+
+.referral-dashboard__logout {
+  align-items: center;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 0.78rem;
+  font-weight: 800;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 14px;
+}
+
+.referral-dashboard__logout:hover {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+.referral-dashboard__hero,
+.referral-stats,
+.referral-share-card,
+.referral-leaderboard {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 1120px;
+}
+
+.referral-dashboard__hero {
+  max-width: 1120px;
+  padding: clamp(54px, 9vw, 102px) 0 34px;
+}
+
+.referral-dashboard__hero h1 {
+  font-size: clamp(2.55rem, 6vw, 5rem);
+  line-height: 0.97;
+  margin: 13px 0 18px;
+  max-width: 770px;
+}
+
+.referral-dashboard__hero p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.65;
+  margin: 0;
+  max-width: 560px;
+}
+
+.referral-stats {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.referral-stats article,
+.referral-share-card,
+.referral-leaderboard {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 14px;
+}
+
+.referral-stats article {
+  display: grid;
+  gap: 9px;
+  min-height: 166px;
+  padding: 22px;
+}
+
+.referral-stats span {
+  align-items: center;
+  color: rgba(255, 255, 255, 0.66);
+  display: inline-flex;
+  font-size: 0.78rem;
+  font-weight: 800;
+  gap: 7px;
+}
+
+.referral-stats span svg {
+  color: var(--yellow);
+}
+
+.referral-stats strong {
+  color: var(--yellow);
+  font-size: 2.2rem;
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+
+.referral-stats small {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.75rem;
+}
+
+.referral-share-card {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: minmax(210px, 0.85fr) minmax(0, 1.15fr);
+  margin-top: 18px;
+  padding: clamp(22px, 4vw, 38px);
+}
+
+.referral-share-card h2,
+.referral-leaderboard h2 {
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  margin: 10px 0;
+}
+
+.referral-share-card p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.referral-share-card__values {
+  display: grid;
+  gap: 16px;
+}
+
+.referral-share-card__row > span {
+  color: rgba(255, 255, 255, 0.6);
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+
+.referral-share-card__row > div {
+  align-items: center;
+  background: #090909;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  display: flex;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 6px 6px 13px;
+}
+
+.referral-share-card code,
+.referral-share-card input {
+  background: transparent;
+  border: 0;
+  color: #ffffff;
+  flex: 1 1 auto;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  min-width: 0;
+  outline: 0;
+  overflow: hidden;
+  padding: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.referral-share-card code {
+  color: var(--yellow);
+  letter-spacing: 0.06em;
+}
+
+.referral-share-card button {
+  align-items: center;
+  background: var(--yellow);
+  border: 0;
+  border-radius: 6px;
+  color: #111111;
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  font-weight: 900;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 10px;
+}
+
+.referral-leaderboard {
+  margin-top: 18px;
+  padding: clamp(22px, 4vw, 38px);
+}
+
+.referral-leaderboard__heading {
+  align-items: end;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.referral-leaderboard__heading > span {
+  color: rgba(255, 255, 255, 0.54);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.referral-leaderboard ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.referral-leaderboard li {
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  min-height: 61px;
+  padding: 10px 4px;
+}
+
+.referral-leaderboard li.is-current-user {
+  background: rgba(245, 231, 0, 0.09);
+  border-radius: 8px;
+  margin: 0 -10px;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+.referral-leaderboard__member {
+  align-items: center;
+  display: flex;
+  font-size: 0.88rem;
+  font-weight: 800;
+  gap: 12px;
+  min-width: 0;
+}
+
+.referral-rank {
+  align-items: center;
+  color: rgba(255, 255, 255, 0.64);
+  display: inline-flex;
+  flex: 0 0 24px;
+  justify-content: center;
+}
+
+.referral-rank--1 { color: var(--yellow); }
+.referral-rank--2 { color: #d5d6d8; }
+.referral-rank--3 { color: #d29a66; }
+
+.referral-leaderboard em {
+  background: var(--yellow);
+  border-radius: 999px;
+  color: #101010;
+  font-size: 0.63rem;
+  font-style: normal;
+  font-weight: 900;
+  padding: 4px 7px;
+}
+
+.referral-leaderboard li > strong {
+  color: var(--yellow);
+  font-size: 1rem;
+}
+
+@media (max-width: 760px) {
+  .desktop-nav,
+  .header-login {
+    display: none;
+  }
+
+  .referral-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .referral-stats article {
+    min-height: 130px;
+  }
+
+  .referral-share-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .waitlist-login-page > .brand {
+    left: 20px;
+    top: 20px;
+  }
+
+  .waitlist-login-card {
+    margin-top: 48px;
+  }
+
+  .referral-dashboard {
+    padding: 0 16px 42px;
+  }
+
+  .referral-dashboard__header {
+    min-height: 66px;
+  }
+
+  .referral-dashboard__hero {
+    padding-top: 52px;
+  }
+
+  .referral-share-card__row > div {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  .referral-share-card button {
+    justify-content: center;
+  }
+}

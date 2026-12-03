@@ -47,6 +47,9 @@ export function SiteHeader() {
         </nav>
 
         <div className="header-actions">
+          <a className="header-login" href="/login">
+            Log in
+          </a>
           <JoinWaitlistMenu className="header-waitlist" />
           <button
             aria-expanded={mobileOpen}
@@ -106,6 +109,9 @@ export function SiteHeader() {
             </nav>
 
             <div className="mobile-panel-actions">
+              <a className="mobile-login" href="/login" onClick={() => setMobileOpen(false)}>
+                Referral dashboard login
+              </a>
               <JoinWaitlistMenu
                 align="left"
                 className="mobile-waitlist"

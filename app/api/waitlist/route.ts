@@ -80,6 +80,29 @@ export async function POST(request: Request) {
     );
   }
 
+  if (parsed.data.referralCode) {
+    const { data: referrer, error: referrerError } = await supabase
+      .from(waitlistTable)
+      .select("id")
+      .eq("referral_code", parsed.data.referralCode)
+      .maybeSingle();
+
+    if (referrerError) {
+      console.error("Supabase referral lookup failed", referrerError);
+      return NextResponse.json(
+        { error: "We could not validate the referral code. Please try again." },
+        { headers: rateLimit.headers, status: 500 },
+      );
+    }
+
+    if (!referrer) {
+      return NextResponse.json(
+        { error: "That referral code is not valid. Please check the link and try again." },
+        { headers: rateLimit.headers, status: 400 },
+      );
+    }
+  }
+
   const record = {
     category: parsed.data.category,
     first_name: parsed.data.firstName,
@@ -88,12 +111,13 @@ export async function POST(request: Request) {
     state: parsed.data.state,
     email: parsed.data.email,
     whatsapp_phone: parsed.data.whatsappPhone,
+    referred_by_code: parsed.data.referralCode ?? null,
   };
 
   const { data, error } = await supabase
     .from(waitlistTable)
     .insert(record)
-    .select("id, category, created_at")
+    .select("id, category, created_at, referral_code")
     .single();
 
   if (error) {
@@ -114,8 +138,14 @@ export async function POST(request: Request) {
 
   return NextResponse.json(
     {
-      entry: data,
+      entry: {
+        id: data.id,
+        category: data.category,
+        createdAt: data.created_at,
+        referralCode: data.referral_code,
+      },
       message: `You're on the ${parsed.data.category.toLowerCase()} waitlist. We'll keep you posted.`,
+      referralCode: data.referral_code,
     },
     { headers: rateLimit.headers, status: 201 },
   );

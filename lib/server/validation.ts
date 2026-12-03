@@ -19,4 +19,16 @@ export const waitlistEntrySchema = z.object({
       (value) => /^(?:\+?[1-9]\d{7,14}|0\d{7,14})$/.test(value),
       "Enter a valid WhatsApp phone number.",
     ),
+  referralCode: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .regex(/^CR[A-Z0-9]{8,14}$/, "Enter a valid referral code.")
+    .optional()
+    .or(z.literal(""))
+    .transform((value) => value || undefined),
+});
+
+export const waitlistLoginSchema = z.object({
+  email: z.string().trim().email().max(254).transform((value) => value.toLowerCase()),
 });

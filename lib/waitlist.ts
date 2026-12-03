@@ -12,7 +12,17 @@ export async function submitWaitlistEntry(
   });
 
   const body = (await response.json().catch(() => null)) as
-    | { error?: string; message?: string }
+    | {
+        entry?: {
+          category: WaitlistEntryPayload["category"];
+          createdAt: string;
+          id: string;
+          referralCode: string;
+        };
+        error?: string;
+        message?: string;
+        referralCode?: string;
+      }
     | null;
 
   if (!response.ok) {
@@ -22,6 +32,8 @@ export async function submitWaitlistEntry(
   }
 
   return {
+    entry: body?.entry,
     message: body?.message ?? "Your waitlist registration has been received.",
+    referralCode: body?.referralCode,
   };
 }

@@ -12,9 +12,12 @@ import type { WaitlistCategory, WaitlistEntryPayload } from "@/types/waitlist";
 
 type WaitlistFormProps = {
   category: WaitlistCategory;
+  initialReferralCode?: string;
 };
 
-type WaitlistFormValues = Omit<WaitlistEntryPayload, "category">;
+type WaitlistFormValues = Omit<WaitlistEntryPayload, "category"> & {
+  referralCode: string;
+};
 
 const emptyForm: WaitlistFormValues = {
   firstName: "",
@@ -23,17 +26,30 @@ const emptyForm: WaitlistFormValues = {
   state: "",
   email: "",
   whatsappPhone: "",
+  referralCode: "",
 };
 
 const DRIVER_WHATSAPP_GROUP_URL =
   "https://chat.whatsapp.com/LWHVuKPMHl29nLBOu7By7I";
 
-export function WaitlistForm({ category }: WaitlistFormProps) {
-  const [form, setForm] = useState<WaitlistFormValues>(emptyForm);
+export function WaitlistForm({
+  category,
+  initialReferralCode = "",
+}: WaitlistFormProps) {
+  const [form, setForm] = useState<WaitlistFormValues>(() => ({
+    ...emptyForm,
+    referralCode: initialReferralCode.trim().toUpperCase(),
+  }));
   const [showCitySuggestions, setShowCitySuggestions] = useState(false);
   const [showStateSuggestions, setShowStateSuggestions] = useState(false);
   const [status, setStatus] = useState<
-    | { message: string; type: "error" | "success" }
+    | {
+        message: string;
+        referralCode?: string;
+        referralLink?: string;
+        type: "success";
+      }
+    | { message: string; type: "error" }
     | { message: string; type: "idle" | "loading" }
   >({ message: "", type: "idle" });
 
@@ -46,9 +62,14 @@ export function WaitlistForm({ category }: WaitlistFormProps) {
     [form.state],
   );
   const isLoading = status.type === "loading";
-  const isFormComplete = Object.values(form).every(
-    (value) => value.trim().length > 0,
-  );
+  const isFormComplete = [
+    form.firstName,
+    form.lastName,
+    form.city,
+    form.state,
+    form.email,
+    form.whatsappPhone,
+  ].every((value) => value.trim().length > 0);
   const isSubmitDisabled = isLoading || !isFormComplete;
   const isModalOpen = status.type !== "idle";
   const modalStatus = status.type === "idle" ? "loading" : status.type;
@@ -95,6 +116,7 @@ export function WaitlistForm({ category }: WaitlistFormProps) {
 
     try {
       const response = await submitWaitlistEntry({ category, ...form });
+      const referralCode = response.referralCode ?? response.entry?.referralCode;
 
       setForm(emptyForm);
       setShowCitySuggestions(false);
@@ -103,6 +125,10 @@ export function WaitlistForm({ category }: WaitlistFormProps) {
         message:
           response.message ??
           `You're on the ${category.toLowerCase()} waitlist. We'll keep you posted.`,
+        referralCode,
+        referralLink: referralCode
+          ? `${window.location.origin}/?ref=${encodeURIComponent(referralCode)}`
+          : undefined,
         type: "success",
       });
     } catch (error) {
@@ -268,6 +294,18 @@ export function WaitlistForm({ category }: WaitlistFormProps) {
           type="tel"
           value={form.whatsappPhone}
         />
+        <input
+          aria-label="Referral code (optional)"
+          autoCapitalize="characters"
+          maxLength={16}
+          name="referralCode"
+          onChange={(event) =>
+            updateField("referralCode", event.target.value.toUpperCase())
+          }
+          placeholder="Referral Code (Optional)"
+          type="text"
+          value={form.referralCode}
+        />
         <button
           data-loading={isLoading ? "true" : undefined}
           disabled={isSubmitDisabled}
@@ -299,6 +337,8 @@ export function WaitlistForm({ category }: WaitlistFormProps) {
               : status.message
           }
           onClose={closeModal}
+          referralCode={status.type === "success" ? status.referralCode : undefined}
+          referralLink={status.type === "success" ? status.referralLink : undefined}
           status={modalStatus}
           title={
             status.type === "loading"

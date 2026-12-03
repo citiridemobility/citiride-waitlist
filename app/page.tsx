@@ -43,7 +43,15 @@ const heroTestimonials = [
 const driverHighlights = ["0% Commission", "More Earnings", "Flexible"];
 const riderHighlights = ["Profitable", "Reliable", "Flexible"];
 
-export default function HomePage() {
+type HomePageProps = {
+  searchParams: Promise<{ ref?: string | string[] }>;
+};
+
+export default async function HomePage({ searchParams }: HomePageProps) {
+  const params = await searchParams;
+  const referralCandidate = Array.isArray(params.ref) ? params.ref[0] : params.ref;
+  const initialReferralCode = referralCandidate?.trim().toUpperCase() ?? "";
+
   return (
     <>
       <SiteHeader />
@@ -231,7 +239,10 @@ export default function HomePage() {
                   label="Driver Waitlist"
                   variant="compact"
                 />
-                <WaitlistForm category="Driver" />
+                <WaitlistForm
+                  category="Driver"
+                  initialReferralCode={initialReferralCode}
+                />
               </div>
 
               <div className="waitlist-visual waitlist-visual--driver">
@@ -273,7 +284,10 @@ export default function HomePage() {
                   label="Rider Waitlist"
                   variant="compact"
                 />
-                <WaitlistForm category="Rider" />
+                <WaitlistForm
+                  category="Rider"
+                  initialReferralCode={initialReferralCode}
+                />
               </div>
 
               <div className="waitlist-visual waitlist-visual--rider">
