@@ -5501,3 +5501,110 @@ img {
   padding: 0;
   width: 18px;
 }
+
+/* Driver vehicle choices use the same light, rounded form language as the
+   existing waitlist fields while keeping CitiRide's Sora typography. */
+.waitlist-section--driver .vehicle-access-field {
+  font-family: "Sora", Arial, sans-serif;
+}
+
+.waitlist-section--driver .vehicle-access-field legend {
+  color: #ffffff;
+  font-family: "Sora", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.waitlist-section--driver .vehicle-access-field > p {
+  color: rgba(255, 255, 255, 0.76);
+  font-family: "Sora", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 8px 0 13px;
+}
+
+.waitlist-section--driver .vehicle-access-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.waitlist-section--driver .vehicle-access-option {
+  align-items: flex-start;
+  background: #ffffff;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  gap: 11px;
+  min-height: 82px;
+  padding: 14px;
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.waitlist-section--driver .vehicle-access-option:hover {
+  border-color: rgba(245, 231, 0, 0.72);
+  transform: translateY(-1px);
+}
+
+.waitlist-section--driver .vehicle-access-option:has(input:checked) {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 3px rgba(245, 231, 0, 0.18);
+}
+
+.waitlist-section--driver .vehicle-access-option:focus-within {
+  box-shadow: 0 0 0 3px rgba(245, 231, 0, 0.38);
+}
+
+.waitlist-section--driver .waitlist-form .vehicle-access-option input {
+  appearance: none;
+  background: #ffffff;
+  border: 1.5px solid #1a1a1a;
+  border-radius: 50%;
+  height: 18px;
+  margin: 2px 0 0;
+  min-height: 18px;
+  padding: 0;
+  width: 18px;
+}
+
+.waitlist-section--driver .waitlist-form .vehicle-access-option input:checked {
+  background: #161616;
+  border: 5px solid #ffffff;
+  box-shadow: 0 0 0 1.5px #161616;
+}
+
+.waitlist-section--driver .vehicle-access-option strong {
+  color: #111111;
+  font-family: "Sora", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.waitlist-section--driver .vehicle-access-option small {
+  color: rgba(17, 17, 17, 0.67);
+  font-family: "Sora", Arial, sans-serif;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.waitlist-section--driver .waitlist-form input,
+.waitlist-section--driver .waitlist-form button,
+.waitlist-section--rider .waitlist-form input,
+.waitlist-section--rider .waitlist-form button,
+.waitlist-login-page .waitlist-login-form input,
+.waitlist-login-page .waitlist-login-form button {
+  font-family: "Sora", Arial, sans-serif;
+}
+
+.waitlist-login-page .waitlist-login-form button {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .waitlist-section--driver .vehicle-access-options {
+    grid-template-columns: 1fr;
+  }
+}
