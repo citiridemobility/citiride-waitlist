@@ -19,7 +19,10 @@ type WaitlistFormProps = {
   initialReferralCode?: string;
 };
 
-type WaitlistFormValues = Omit<WaitlistEntryPayload, "category"> & {
+type WaitlistFormValues = Omit<
+  WaitlistEntryPayload,
+  "category" | "vehicleAccess"
+> & {
   referralCode: string;
   vehicleAccess: DriverVehicleAccess | "";
 };
