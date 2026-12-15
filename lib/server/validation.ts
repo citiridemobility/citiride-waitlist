@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DRIVER_VEHICLE_ACCESS_OPTIONS } from "@/types/waitlist";
 
 export const newsletterSubscriptionSchema = z.object({
   email: z.string().trim().email().max(254).transform((value) => value.toLowerCase()),
@@ -19,6 +20,7 @@ export const waitlistEntrySchema = z.object({
       (value) => /^(?:\+?[1-9]\d{7,14}|0\d{7,14})$/.test(value),
       "Enter a valid WhatsApp phone number.",
     ),
+  vehicleAccess: z.enum(DRIVER_VEHICLE_ACCESS_OPTIONS).optional(),
   referralCode: z
     .string()
     .trim()
@@ -27,6 +29,14 @@ export const waitlistEntrySchema = z.object({
     .optional()
     .or(z.literal(""))
     .transform((value) => value || undefined),
+}).superRefine((value, context) => {
+  if (value.category === "Driver" && !value.vehicleAccess) {
+    context.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: "Choose whether you have a vehicle or need one from our partner ventures.",
+      path: ["vehicleAccess"],
+    });
+  }
 });
 
 export const waitlistLoginSchema = z.object({

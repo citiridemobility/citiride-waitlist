@@ -111,6 +111,8 @@ export async function POST(request: Request) {
     state: parsed.data.state,
     email: parsed.data.email,
     whatsapp_phone: parsed.data.whatsappPhone,
+    vehicle_access:
+      parsed.data.category === "Driver" ? parsed.data.vehicleAccess : null,
     referred_by_code: parsed.data.referralCode ?? null,
   };
 

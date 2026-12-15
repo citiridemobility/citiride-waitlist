@@ -8,7 +8,11 @@ import {
   filterNigeriaStates,
 } from "@/lib/nigeria-locations";
 import { submitWaitlistEntry } from "@/lib/waitlist";
-import type { WaitlistCategory, WaitlistEntryPayload } from "@/types/waitlist";
+import type {
+  DriverVehicleAccess,
+  WaitlistCategory,
+  WaitlistEntryPayload,
+} from "@/types/waitlist";
 
 type WaitlistFormProps = {
   category: WaitlistCategory;
@@ -17,6 +21,7 @@ type WaitlistFormProps = {
 
 type WaitlistFormValues = Omit<WaitlistEntryPayload, "category"> & {
   referralCode: string;
+  vehicleAccess: DriverVehicleAccess | "";
 };
 
 const emptyForm: WaitlistFormValues = {
@@ -27,6 +32,7 @@ const emptyForm: WaitlistFormValues = {
   email: "",
   whatsappPhone: "",
   referralCode: "",
+  vehicleAccess: "",
 };
 
 const DRIVER_WHATSAPP_GROUP_URL =
@@ -69,7 +75,8 @@ export function WaitlistForm({
     form.state,
     form.email,
     form.whatsappPhone,
-  ].every((value) => value.trim().length > 0);
+  ].every((value) => value.trim().length > 0)
+    && (category !== "Driver" || form.vehicleAccess !== "");
   const isSubmitDisabled = isLoading || !isFormComplete;
   const isModalOpen = status.type !== "idle";
   const modalStatus = status.type === "idle" ? "loading" : status.type;
@@ -82,7 +89,11 @@ export function WaitlistForm({
   const stateListId = `${formId}-state-suggestions`;
 
   function updateField(field: keyof WaitlistFormValues, value: string) {
-    setForm((current) => ({ ...current, [field]: value }));
+    setForm((current) => ({ ...current, [field]: value }) as WaitlistFormValues);
+  }
+
+  function updateVehicleAccess(value: DriverVehicleAccess) {
+    setForm((current) => ({ ...current, vehicleAccess: value }));
   }
 
   function handleSuggestionKeyDown(event: KeyboardEvent<HTMLInputElement>) {
@@ -115,7 +126,14 @@ export function WaitlistForm({
     });
 
     try {
-      const response = await submitWaitlistEntry({ category, ...form });
+      const response = await submitWaitlistEntry({
+        category,
+        ...form,
+        vehicleAccess:
+          category === "Driver" && form.vehicleAccess
+            ? form.vehicleAccess
+            : undefined,
+      });
       const referralCode = response.referralCode ?? response.entry?.referralCode;
 
       setForm(emptyForm);
@@ -294,6 +312,42 @@ export function WaitlistForm({
           type="tel"
           value={form.whatsappPhone}
         />
+        {category === "Driver" ? (
+          <fieldset className="vehicle-access-field">
+            <legend>Vehicle arrangement</legend>
+            <p>How would you like to access a vehicle for CitiRide?</p>
+            <div className="vehicle-access-options">
+              <label className="vehicle-access-option">
+                <input
+                  checked={form.vehicleAccess === "own_vehicle"}
+                  name="vehicleAccess"
+                  onChange={() => updateVehicleAccess("own_vehicle")}
+                  required
+                  type="radio"
+                  value="own_vehicle"
+                />
+                <span>
+                  <strong>I have my own vehicle</strong>
+                  <small>I plan to drive with my own vehicle.</small>
+                </span>
+              </label>
+              <label className="vehicle-access-option">
+                <input
+                  checked={form.vehicleAccess === "partner_vehicle"}
+                  name="vehicleAccess"
+                  onChange={() => updateVehicleAccess("partner_vehicle")}
+                  required
+                  type="radio"
+                  value="partner_vehicle"
+                />
+                <span>
+                  <strong>I need a vehicle from a partner venture</strong>
+                  <small>I would like CitiRide to connect me with an available partner vehicle.</small>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+        ) : null}
         <input
           aria-label="Referral code (optional)"
           autoCapitalize="characters"
