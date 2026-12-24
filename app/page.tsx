@@ -5,6 +5,7 @@ import { JoinWaitlistMenu } from "@/components/JoinWaitlistMenu";
 import { NewsletterReviewsCarousel } from "@/components/NewsletterReviewsCarousel";
 import { NewsletterSubscribeForm } from "@/components/NewsletterSubscribeForm";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { WaitlistForm } from "@/components/WaitlistForm";
 
 const metrics = [
@@ -316,48 +317,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div className="footer-inner">
-          <div className="footer-brand">
-            <a
-              className="brand brand--footer"
-              href="#home"
-              aria-label="CitiRide home"
-            >
-              <img src="/assets/citiride-logo.svg" alt="CitiRide" />
-            </a>
-            <p>RIDE HAILING SERVICES</p>
-            <div className="footer-links" aria-label="Social links">
-              <a
-                href="https://tiktok.com/@citi_ride"
-                rel="noreferrer"
-                target="_blank"
-                aria-label="CitiRide on TikTok"
-              >
-                <img src="/assets/titktok_icon.svg" alt="" aria-hidden="true" />
-              </a>
-              <a
-                href="https://www.instagram.com/citiridemobility"
-                rel="noreferrer"
-                target="_blank"
-                aria-label="CitiRide on Instagram"
-              >
-                <img
-                  src="/assets/instagram_icon.svg"
-                  alt=""
-                  aria-hidden="true"
-                />
-              </a>
-              {/* <a href="https://www.linkedin.com" rel="noreferrer" target="_blank" aria-label="CitiRide on LinkedIn">
-                <img src="/assets/linkedin_icon.svg" alt="" aria-hidden="true" />
-              </a> */}
-            </div>
-          </div>
-          <p className="copyright">
-            &copy; 2026 CITIRIDE MOBILITY NETWORK LTD. All rights reserved.
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

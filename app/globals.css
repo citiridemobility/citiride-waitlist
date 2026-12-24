@@ -5608,3 +5608,47 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+/* Legal links sit alongside the existing social icons. */
+.footer-bottom-links {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin-top: 26px;
+}
+
+.footer-bottom-links .footer-links {
+  margin-top: 0;
+}
+
+.footer-legal-links {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+}
+
+.footer-legal-links a {
+  color: #bcbcbc;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  transition: color 180ms ease;
+}
+
+.footer-legal-links a:hover,
+.footer-legal-links a:focus-visible {
+  color: var(--yellow);
+}
+
+.footer-legal-links a:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  .site-footer { padding: 30px 0; }
+  .footer-bottom-links { margin-top: 24px; }
+  .footer-legal-links a { font-size: 11px; }
+}
